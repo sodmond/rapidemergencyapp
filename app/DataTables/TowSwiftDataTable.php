@@ -40,7 +40,7 @@ class TowSwiftDataTable extends DataTable
      */
     public function query(TowSwift $model): QueryBuilder
     {
-        return $model->newQuery()->with(['state']);
+        return $model->newQuery()->with(['state', 'city', 'lcda']);
     }
 
     /**
@@ -74,7 +74,9 @@ class TowSwiftDataTable extends DataTable
             Column::make('name'),
             Column::make('email'),
             Column::make('phone'),
-            Column::make('state.name'),
+            Column::make('state.name')->title('State'),
+            Column::make('city.name')->title('LGA'),
+            Column::make('lcda.name')->title('LCDA'),
             Column::make('created_at'),
             Column::computed('action')
                   ->exportable(true)

@@ -14,6 +14,7 @@ Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::group(['middleware' => ['auth:web']], function() {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/cities/{state_id}', [HomeController::class, 'cities'])->name('cities');
+    Route::get('/lcdas/{city_id}', [HomeController::class, 'lcdas'])->name('lcdas');
 
     Route::get('/towswift', [TowSwiftController::class, 'index'])->name('towswift');
     Route::get('/towswift-new', [TowSwiftController::class, 'new'])->name('towswift.new');

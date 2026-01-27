@@ -29,6 +29,7 @@ class MediSwiftRequest extends FormRequest
             'team_phone' => ['nullable', 'numeric'],
             'state' => ['required', 'integer'],
             'lga' => ['required', 'integer'],
+            'lcda' => ['required', 'integer'],
             'address' => ['required', 'min:3', 'max:255', 'string'],
             'agreement' => ['nullable', 'mimes:pdf', 'max:10240'],
         ];

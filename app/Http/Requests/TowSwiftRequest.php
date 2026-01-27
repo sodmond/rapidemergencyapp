@@ -29,6 +29,7 @@ class TowSwiftRequest extends FormRequest
             'phone_alt' => ['nullable', 'numeric'],
             'state' => ['required', 'integer'],
             'lga' => ['required', 'integer'],
+            'lcda' => ['required', 'integer'],
             'vehicle_plate_no' => ['required', 'min:3', 'max:255', 'string'],
             'vehicle_image' => ['nullable', 'array', 'max:20'],
             'vehicle_image.*' => ['nullable', 'image', 'mimes:png,jpg,jpeg,bmp', 'max:10240', Rule::dimensions()->minWidth(300)->minHeight(300)],

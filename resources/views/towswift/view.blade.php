@@ -56,7 +56,7 @@
                                         <input type="number" class="form-control" name="phone_alt" value="{{ $towswift->phone_alt ?? old('phone_alt') }}">
                                     </div>
                                 </div>
-                                <div class="col-md-6 my-2">
+                                <div class="col-md-4 my-2">
                                     <div class="input-remit">
                                         <label class="form-label">State of Service</label>
                                         <select class="form-control" name="state" value="{{ old('state') }}" id="state" required>
@@ -67,11 +67,19 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-6 my-2">
+                                <div class="col-md-4 my-2">
                                     <div class="input-remit">
                                         <label class="form-label">LGA</label>
                                         <select class="form-control" name="lga" value="{{ old('lga') }}" id="lga" required>
                                             <option value="">- - - Select LGA - - -</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 my-2">
+                                    <div class="input-remit">
+                                        <label class="form-label">LCDA</label>
+                                        <select class="form-control" name="lcda" value="{{ old('lcda') }}" id="lcda" required>
+                                            <option value="">- - - Select LCDA - - -</option>
                                         </select>
                                     </div>
                                 </div>
@@ -141,6 +149,7 @@
     </div>
 </div>
 <input type="hidden" value="{{ url('/cities') }}" id="city_url">
+<input type="hidden" value="{{ url('/lcdas') }}" id="lcda_url">
 @endsection
 
 @push('custom-scripts')
@@ -154,8 +163,8 @@
                     $('#lga').html('<option value="">- - - Select LGA - - -</option>');
                 }
             });
+            get_cities($('#state').val());
         });
-        get_cities($('#state').val());
 
         // Vehicle Images
         let max_fields = 5; 
@@ -209,6 +218,38 @@
                     let savedStateId = {{ $towswift->state_id }};
                     if(stateId == savedStateId) {
                         $('#lga').val('{{$towswift->lga}}').trigger('change');
+                    }
+                    get_lcdas($('#lga').val());
+                }
+            });
+        }
+
+        // LGA->LCDA function
+        function get_lcdas(cityId) {
+            $.ajax({
+                url: $('#lcda_url').val() + '/' + cityId,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#lcda').empty(); 
+                    $('#lcda').append('<option value="">- - - Select LCDA - - -</option>'); 
+
+                    $.each(data, function(index, item) {
+                        $('#lcda').append($('<option>', {
+                            value: item.id,
+                            text: item.name
+                        }));
+                    });
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    console.error('Error fetching data: ' + textStatus, errorThrown);
+                    $('#lga').empty().append('<option value="">Error loading data</option>');
+                },
+                complete: function() {
+                    //alert('completed');
+                    let savedCityId = {{ $towswift->lga }};
+                    if(cityId == savedCityId) {
+                        $('#lcda').val('{{$towswift->lcda_id}}').trigger('change');
                     }
                 }
             });

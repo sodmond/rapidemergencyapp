@@ -39,6 +39,7 @@ class TowSwiftController extends Controller
         $towswift->phone_alt = $request->phone_alt;
         $towswift->state_id = $request->state;
         $towswift->lga = $request->lga;
+        $towswift->lcda_id = $request->lcda;
         $towswift->vehicle_plate_no = $request->vehicle_plate_no;
         
         if(!empty($request->file('vehicle_image'))) {
@@ -79,6 +80,7 @@ class TowSwiftController extends Controller
         $towswift->phone_alt = $request->phone_alt;
         $towswift->state_id = $request->state;
         $towswift->lga = $request->lga;
+        $towswift->lcda_id = $request->lcda;
         $towswift->vehicle_plate_no = $request->vehicle_plate_no;
         
         $vehicleImages = explode(',', $towswift->vehicle_image);

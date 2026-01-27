@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\City;
+use App\Models\Lcda;
 use App\Models\MediSwift;
 use App\Models\TowSwift;
 use App\Models\User;
@@ -41,6 +42,12 @@ class HomeController extends Controller
     public function cities($state_id)
     {
         $cities = City::where('state_id', $state_id)->get()->toArray();
+        return response()->json($cities, 200);
+    }
+
+    public function lcdas($city_id)
+    {
+        $cities = Lcda::where('city_id', $city_id)->get()->toArray();
         return response()->json($cities, 200);
     }
 }

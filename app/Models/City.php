@@ -24,4 +24,9 @@ class City extends Model
     {
         return $this->hasMany(MediSwift::class);
     }
+
+    public function lcda(): HasMany
+    {
+        return $this->hasMany(Lcda::class);
+    }
 }

@@ -21,4 +21,9 @@ class MediSwift extends Model
     {
         return $this->belongsTo(State::class);
     }
+
+    public function lcda(): BelongsTo
+    {
+        return $this->belongsTo(Lcda::class);
+    }
 }

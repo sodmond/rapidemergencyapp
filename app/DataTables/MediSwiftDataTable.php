@@ -40,7 +40,7 @@ class MediSwiftDataTable extends DataTable
      */
     public function query(MediSwift $model): QueryBuilder
     {
-        return $model->newQuery()->with(['state']);
+        return $model->newQuery()->with(['state', 'city', 'lcda']);
     }
 
     /**
@@ -73,7 +73,9 @@ class MediSwiftDataTable extends DataTable
         return [
             Column::make('hospital_name'),
             Column::make('emergency_phone'),
-            Column::make('state.name'),
+            Column::make('state.name')->title('State'),
+            Column::make('city.name')->title('LGA'),
+            Column::make('lcda.name')->title('LCDA'),
             Column::make('team_name'),
             Column::make('created_at'),
             Column::computed('action')

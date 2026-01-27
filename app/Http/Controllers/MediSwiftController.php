@@ -40,6 +40,7 @@ class MediSwiftController extends Controller
         $mediswift->team_phone = $request->team_phone;
         $mediswift->state_id = $request->state;
         $mediswift->city_id = $request->lga;
+        $mediswift->lcda_id = $request->lcda;
         $mediswift->address = $request->address;
         
         File::ensureDirectoryExists(storage_path('/app/public/agreement'));
@@ -71,6 +72,7 @@ class MediSwiftController extends Controller
         $mediswift->team_phone = $request->team_phone;
         $mediswift->state_id = $request->state;
         $mediswift->city_id = $request->lga;
+        $mediswift->lcda_id = $request->lcda;
         $mediswift->address = $request->address;
         
         if(!empty($request->agreement)) {

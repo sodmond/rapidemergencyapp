@@ -62,7 +62,7 @@
                                         <input type="number" class="form-control" name="team_phone" value="{{ old('team_phone') }}">
                                     </div>
                                 </div>
-                                <div class="col-md-6 my-2">
+                                <div class="col-md-4 my-2">
                                     <div class="input-remit">
                                         <label class="form-label">State of Service</label>
                                         <select class="form-control" name="state" id="state" required>
@@ -73,11 +73,19 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-6 my-2">
+                                <div class="col-md-4 my-2">
                                     <div class="input-remit">
                                         <label class="form-label">LGA</label>
                                         <select class="form-control" name="lga" id="lga" required>
                                             <option value="">- - - Select LGA - - -</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 my-2">
+                                    <div class="input-remit">
+                                        <label class="form-label">LCDA</label>
+                                        <select class="form-control" name="lcda" value="{{ old('lcda') }}" id="lcda" required>
+                                            <option value="">- - - Select LCDA - - -</option>
                                         </select>
                                     </div>
                                 </div>
@@ -122,6 +130,7 @@
     </div>
 </div>
 <input type="hidden" value="{{ url('/cities') }}" id="city_url">
+<input type="hidden" value="{{ url('/lcdas') }}" id="lcda_url">
 @endsection
 
 @push('custom-scripts')
@@ -152,6 +161,33 @@
                     });
                 } else {
                     $('#lga').html('<option value="">- - - Select LGA - - -</option>');
+                }
+            });
+            $('#lga').on('change', function() {
+                let lga = $(this).val();
+                if(lga != '') {
+                    $.ajax({
+                        url: $('#lcda_url').val() + '/' + lga,
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function(data) {
+                            $('#lcda').empty(); 
+                            $('#lcda').append('<option value="">- - - Select LCDA - - -</option>'); 
+
+                            $.each(data, function(index, item) {
+                                $('#lcda').append($('<option>', {
+                                    value: item.id,
+                                    text: item.name
+                                }));
+                            });
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            console.error('Error fetching data: ' + textStatus, errorThrown);
+                            $('#lcda').empty().append('<option value="">Error loading data</option>');
+                        }
+                    });
+                } else {
+                    $('#lga').html('<option value="">- - - Select LCDA - - -</option>');
                 }
             });
         });
