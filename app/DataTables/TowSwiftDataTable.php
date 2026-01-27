@@ -31,7 +31,11 @@ class TowSwiftDataTable extends DataTable
                 $btn .= '</div>';
                 return $btn;
             })
-            ->rawColumns(['action'])
+            ->editColumn('phone', function($row){
+                $phone = str_pad($row->phone, 11, '0', STR_PAD_LEFT);
+                return '<a href="tel:'.$phone.'">'. $phone. '</a>';
+            })
+            ->rawColumns(['action', 'phone'])
             ->setRowId('id');
     }
 

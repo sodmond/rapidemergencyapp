@@ -107,7 +107,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <small class="text-info">Allowed images; .jpg, .png, .jpeg | Max: 10MB | Min-Width: 300px (Square Dimension)</small>
+                                    <small class="text-info">Allowed images; .jpg, .png, .jpeg | Max: 50MB | Min-Width: 300px</small>
                                 </div>
                                 <div class="col-md-12 my-2">
                                     <div class="input-remit">
