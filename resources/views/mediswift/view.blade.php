@@ -99,10 +99,12 @@
                                     <div class="input-remit">
                                         <label class="form-label">Upload Agreement</label>
                                         <input type="file" class="form-control" name="agreement">
+                                        @if($mediswift->agreement != '')
                                         <a href="{{ asset('storage/agreement/'.$mediswift->agreement) }}" class="small" target="_blank">
                                             <u>View Uploaded Agreement</u>
                                             <i class="material-icons">open_in_new</i>
                                         </a>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="col-md-12 my-2">
