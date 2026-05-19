@@ -41,13 +41,13 @@ class HomeController extends Controller
 
     public function cities($state_id)
     {
-        $cities = City::where('state_id', $state_id)->get()->toArray();
+        $cities = City::where('state_id', $state_id)->where('status', 1)->orderBy('name')->get()->toArray();
         return response()->json($cities, 200);
     }
 
     public function lcdas($city_id)
     {
-        $cities = Lcda::where('city_id', $city_id)->get()->toArray();
+        $cities = Lcda::where('city_id', $city_id)->where('status', 1)->orderBy('name')->get()->toArray();
         return response()->json($cities, 200);
     }
 }

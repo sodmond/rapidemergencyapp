@@ -137,6 +137,14 @@
     <script>
         $(document).ready(function() {
             $('#state').on('change', function() {
+                getCities();
+            });
+
+            $('#lga').on('change', function() {
+                getLcdas();
+            });
+
+            function getCities() {
                 let state = $(this).val();
                 if(state != '') {
                     $.ajax({
@@ -162,8 +170,9 @@
                 } else {
                     $('#lga').html('<option value="">- - - Select LGA - - -</option>');
                 }
-            });
-            $('#lga').on('change', function() {
+            }
+
+            function getLcdas() {
                 let lga = $(this).val();
                 if(lga != '') {
                     $.ajax({
@@ -189,7 +198,7 @@
                 } else {
                     $('#lga').html('<option value="">- - - Select LCDA - - -</option>');
                 }
-            });
+            }
         });
     </script>
 @endpush

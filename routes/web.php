@@ -38,6 +38,24 @@ Route::group(['middleware' => ['auth:web']], function() {
         Route::post('/mediswift/{id}/update', [MediSwiftController::class, 'update'])->name('mediswift.update');
 
         Route::get('settings', [SettingsController::class, 'index'])->name('settings');
+        Route::get('settings/states', [SettingsController::class, 'states'])->name('settings.states');
+        Route::get('settings/states/new', [SettingsController::class, 'newState'])->name('settings.states.new');
+        Route::post('settings/states/new', [SettingsController::class, 'storeState'])->name('settings.states.store');
+        Route::get('settings/states/{id}', [SettingsController::class, 'editState'])->name('settings.states.edit');
+        Route::post('settings/states/{id}/update', [SettingsController::class, 'updateState'])->name('settings.states.update');
+        Route::get('settings/states/{id}/delete', [SettingsController::class, 'deleteState'])->name('settings.states.delete');
+        Route::get('settings/cities', [SettingsController::class, 'cities'])->name('settings.cities');
+        Route::get('settings/cities/new', [SettingsController::class, 'newCity'])->name('settings.cities.new');
+        Route::post('settings/cities/new', [SettingsController::class, 'storeCity'])->name('settings.cities.store');
+        Route::get('settings/cities/{id}', [SettingsController::class, 'editCity'])->name('settings.cities.edit');
+        Route::post('settings/cities/{id}/update', [SettingsController::class, 'updateCity'])->name('settings.cities.update');
+        Route::get('settings/cities/{id}/delete', [SettingsController::class, 'deleteCity'])->name('settings.cities.delete');
+        Route::get('settings/lcdas', [SettingsController::class, 'lcdas'])->name('settings.lcdas');
+        Route::get('settings/lcdas/new', [SettingsController::class, 'newLcda'])->name('settings.lcdas.new');
+        Route::post('settings/lcdas/new', [SettingsController::class, 'storeLcda'])->name('settings.lcdas.store');
+        Route::get('settings/lcdas/{id}', [SettingsController::class, 'editLcda'])->name('settings.lcdas.edit');
+        Route::post('settings/lcdas/{id}/update', [SettingsController::class, 'updateLcda'])->name('settings.lcdas.update');
+        Route::get('settings/lcdas/{id}/delete', [SettingsController::class, 'deleteLcda'])->name('settings.lcdas.delete');
         Route::post('settings/new-admin', [SettingsController::class, 'newAdmin'])->name('profile.new');
         Route::get('settings/delete-admin/{id}', [SettingsController::class, 'deleteAdmin'])->name('profile.delete');
     });

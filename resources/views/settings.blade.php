@@ -1,6 +1,15 @@
 @extends('layouts.app', ['title' => 'Settings', 'activePage' => 'settings'])
 
 @section('content')
+<div class="row pt-4">
+    <div class="col-12">
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('settings.states') }}" class="btn bg-gradient-custom mb-0">State</a>
+            <a href="{{ route('settings.cities') }}" class="btn bg-gradient-success mb-0">Cities</a>
+            <a href="{{ route('settings.lcdas') }}" class="btn bg-gradient-info mb-0">LCDAs</a>
+        </div>
+    </div>
+</div>
 <div class="row py-4" id="editProfile">
     <div class="col-12">
         <div class="card my-4">

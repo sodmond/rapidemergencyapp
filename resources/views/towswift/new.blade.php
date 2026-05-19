@@ -146,6 +146,24 @@
         $(document).ready(function() {
             $('#state').on('change', function() {
                 let state = $(this).val();
+                getCities(state);
+            });
+
+            $('#lga').on('change', function() {
+                let lga = $(this).val();
+                getLcdas(lga);
+            });
+
+            if($('#state').val() != '') {
+                getCities($('#state').val());
+            }
+
+            if($('#lga').val() != '') {
+                getLcdas($('#lga').val());
+            }
+
+            function getCities(state) {
+                //let state = $(this).val();
                 if(state != '') {
                     $.ajax({
                         url: $('#city_url').val() + '/' + state,
@@ -170,9 +188,9 @@
                 } else {
                     $('#lga').html('<option value="">- - - Select LGA - - -</option>');
                 }
-            });
-            $('#lga').on('change', function() {
-                let lga = $(this).val();
+            }
+
+            function getLcdas(lga) {
                 if(lga != '') {
                     $.ajax({
                         url: $('#lcda_url').val() + '/' + lga,
@@ -197,7 +215,7 @@
                 } else {
                     $('#lga').html('<option value="">- - - Select LCDA - - -</option>');
                 }
-            });
+            }
         });
 
         // Vehicle Images

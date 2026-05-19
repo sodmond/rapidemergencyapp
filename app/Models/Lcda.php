@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Lcda extends Model
 {
-    protected $fillable = ['state_id', 'name', 'status'];
+    protected $fillable = ['city_id', 'name', 'status'];
 
     public function city(): BelongsTo
     {
